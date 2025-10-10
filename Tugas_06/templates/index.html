@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeryyern Blog</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Zeryyern Awwerl</h1>
+            <p class="subtitle">Professional Tech & Music Blog — Powered by Flask + Docker</p>
+        </div>
+    </header>
+
+    <main class="container">
+        {% for post in posts %}
+        <article class="post-card">
+            <h2 class="post-title">{{ post.title }}</h2>
+            <p class="post-meta">By <span>{{ post.author }}</span> • {{ post.date }}</p>
+            <p class="post-content">{{ post.content }}</p>
+            <a href="#" class="read-more">Read More →</a>
+        </article>
+        {% endfor %}
+    </main>
+
+    <footer>
+        <p>© 2025 Zeryyern — All Rights Reserved | Built with Flask & Docker</p>
+    </footer>
+</body>
+</html>
