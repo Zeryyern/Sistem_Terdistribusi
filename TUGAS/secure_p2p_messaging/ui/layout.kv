@@ -1,0 +1,55 @@
+<LoginGUI>:
+    orientation: "vertical"
+    padding: 20
+    spacing: 10
+
+    TextInput:
+        id: username
+        hint_text: "Username"
+
+    TextInput:
+        id: password
+        hint_text: "Password"
+        password: True
+
+    Label:
+        id: status
+        text: ""
+
+    Button:
+        text: "Register"
+        on_press: root.register()
+
+    Button:
+        text: "Login"
+        on_press: root.login()
+
+
+<ChatGUI>:
+    orientation: "vertical"
+    padding: 15
+    spacing: 10
+
+    TextInput:
+        id: peer_ip
+        hint_text: "Peer IP (e.g. 127.0.0.1)"
+
+    TextInput:
+        id: peer_port
+        hint_text: "Peer Port"
+        input_filter: 'int'
+
+    ScrollView:
+        TextInput:
+            id: chat_log
+            readonly: True
+            size_hint_y: None
+            height: self.minimum_height
+
+    TextInput:
+        id: message_input
+        hint_text: "Message"
+
+    Button:
+        text: "Send Encrypted Message"
+        on_press: root.send_message()
